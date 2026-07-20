@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#5c4033">
+  <title>Mi Registro de Ejercicio</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <h1>🏃 Mi Registro de Ejercicio</h1>
+      <p class="subtitle">Registra tus minutos, mira tu progreso y las calorías quemadas</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Configuración de peso -->
+    <section class="card weight-card">
+      <label for="peso">Tu peso (kg)</label>
+      <div class="weight-row">
+        <input type="number" id="peso" min="20" max="300" step="0.5" placeholder="70">
+        <span class="hint">Se usa para calcular las calorías y carbohidratos quemados.</span>
+      </div>
+    </section>
+
+    <!-- Formulario de registro -->
+    <section class="card">
+      <h2>Registrar ejercicio</h2>
+      <form id="form-ejercicio">
+        <div class="form-grid">
+          <div class="field">
+            <label for="fecha">Fecha</label>
+            <input type="date" id="fecha" required>
+          </div>
+          <div class="field">
+            <label for="tipo">Tipo de ejercicio</label>
+            <select id="tipo" required></select>
+          </div>
+          <div class="field">
+            <label for="minutos">Minutos</label>
+            <input type="number" id="minutos" min="1" max="600" placeholder="30" required>
+          </div>
+        </div>
+        <div class="live-preview" id="preview" aria-live="polite"></div>
+        <button type="submit" class="btn-primary">Guardar registro</button>
+      </form>
+    </section>
+
+    <!-- Resumen del día seleccionado -->
+    <section class="card" id="dia-card" hidden>
+      <h2 id="dia-titulo">Detalle del día</h2>
+      <ul class="lista-registros" id="lista-registros"></ul>
+      <div class="dia-totales" id="dia-totales"></div>
+    </section>
+
+    <!-- Calendario -->
+    <section class="card">
+      <div class="cal-header">
+        <button class="cal-nav" id="prev-mes" aria-label="Mes anterior">‹</button>
+        <h2 id="cal-titulo">Calendario</h2>
+        <button class="cal-nav" id="next-mes" aria-label="Mes siguiente">›</button>
+      </div>
+      <div class="cal-dias-semana">
+        <span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span>
+        <span>Vie</span><span>Sáb</span><span>Dom</span>
+      </div>
+      <div class="calendario" id="calendario"></div>
+      <p class="leyenda">
+        <span class="punto punto-suave"></span> Poco &nbsp;
+        <span class="punto punto-medio"></span> Moderado &nbsp;
+        <span class="punto punto-fuerte"></span> Intenso
+      </p>
+    </section>
+
+    <!-- Estadísticas del mes -->
+    <section class="card stats-card">
+      <h2>Resumen del mes</h2>
+      <div class="stats-grid">
+        <div class="stat">
+          <span class="stat-num" id="stat-dias">0</span>
+          <span class="stat-label">días activos</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num" id="stat-min">0</span>
+          <span class="stat-label">minutos totales</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num" id="stat-cal">0</span>
+          <span class="stat-label">calorías quemadas</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num" id="stat-carb">0</span>
+          <span class="stat-label">g carbohidratos</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>Tus datos se guardan solo en este dispositivo 🔒</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
